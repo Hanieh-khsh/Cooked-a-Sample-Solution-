@@ -1,0 +1,422 @@
+@import url('https://fonts.googleapis.com/css2?family=Fascinate+Inline&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100vh;
+  
+}
+
+body {
+  background: linear-gradient(180deg, #0b0c10, #0e1116);
+  font: 16px "Raleway", sans-serif;
+  color: #e6e9ef;
+}
+
+.container {
+  display: grid;
+  min-height: 100vh;
+  min-width: 0;
+  grid-template-rows: auto 1fr auto;
+  justify-items: stretch;
+  align-items: start;
+}
+
+.container.login-centered {
+  grid-template-rows: 1fr;
+  place-items: center;
+  min-height: 100vh;
+}
+
+.login-container {
+  display: grid;
+  gap: 10rem;
+  justify-items: center;
+}
+
+.logo {
+  text-decoration: none;
+  font-family: "Fascinate Inline", sans-serif;
+  font-size: 2.5rem;
+  color: #e6e9ef;
+  letter-spacing: 0.4rem;
+  border-radius: 12px;
+  padding: 20px 10px;
+}
+
+.card {
+  background: #14161a;
+  border: 1px solid #23262b;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+}
+
+.login-header {
+  display: grid;
+  justify-items: center;
+}
+
+.login-card {
+  width: min(480px, 92vw);
+}
+
+.grid {
+  display: grid;
+  gap: 12px;
+}
+
+form {
+  grid-template-columns: 1fr;
+  align-content: start;
+}
+
+form label span {
+  color: #a2a9b3;
+  font-size: .95rem;
+}
+
+input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #23262b;
+  background: #0f1216;
+  color: #e6e9ef;
+  outline: none;
+}
+
+input::placeholder {
+  color: #7f8691;
+}
+
+.buttons {
+  grid-template-columns: 1fr 1fr;
+}
+
+.btn {
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #23262b;
+}
+
+.btn:hover {
+  filter: brightness(1.2);
+}
+
+.btn.primary {
+  background: #0077b6;
+  color: #e6e9ef;
+  font-size: 16px;
+  border-color: transparent;
+}
+
+.btn.muted {
+  background: #11161b;
+  color: #e6e9ef;
+}
+
+.forgot a {
+  text-decoration: none;
+  color: #a2a9b3;
+  font-size: .9rem;
+}
+
+.site-header {
+  background: rgba(20, 22, 26, .55);
+  border-bottom: 1px solid #23262b;
+  padding: 16px 0;
+}
+
+.header-inner {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+nav {
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+  gap: 12px;
+  align-items: center;
+}
+
+nav a {
+  color: #e6e9ef;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: transparent;
+}
+
+nav a:hover {
+  color: #0077b6;
+}
+
+nav a:hover:last-child {
+  color: #9e2a2b;
+}
+
+.search-container {
+  width: 100%;
+  align-items: end;
+  margin-block: 22px;
+}
+
+.search {
+  grid-template-rows: 1fr;
+  height: 50px;
+}
+
+.content {
+  width: 100%;
+  max-width: 1200px;
+  margin: 24px auto;
+  padding: 0 24px;
+}
+
+.my-recipes,
+.shared-recipes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-auto-rows: auto;
+  grid-auto-flow: row;
+  justify-content: start;
+  align-content: start;
+  justify-items: stretch;
+  gap: 16px;
+}
+
+.my-recipes .section-title,
+.shared-recipes .section-title {
+  grid-column: 1 / -1;
+}
+
+.section-title {
+  margin: 0 0 4px 0;
+  color: #a2a9b3;
+  font-weight: 400;
+}
+
+.recipe-card {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #23262b;
+  border-radius: 12px;
+  background: #101419;
+  padding: 16px;
+  gap: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+  grid-template-rows: auto auto;
+}
+
+.recipe-card header {
+  gap: 6px;
+}
+
+.recipe-title {
+  margin: 0;
+}
+
+.meta {
+  color: #a2a9b3;
+}
+
+.meta-rows {
+  grid-template-columns: 1fr;
+}
+
+.actions {
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.btn.secondary {
+  text-decoration: none;
+  background: #11161b;
+  color: #e6e9ef;
+}
+
+/* Login form validation */
+.field-error {
+  color: #d62828;
+  font-size: 0.85rem;
+}
+
+input[data-invalid="true"] {
+  border-color: #d62828;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(214, 40, 40, 0.25);
+}
+
+input:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #0077b6;
+  outline-offset: 2px;
+}
+
+button[disabled] {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+/* Create recipe form counter */
+.count {
+  font-size: 0.85rem;
+  color: #a2a9b3;
+  text-align: right;
+}
+
+.count.limit-reached {
+  color: #d62828;
+  font-weight: 600;
+}
+
+.limit-message {
+  display: none;
+  font-size: 0.85rem;
+  color: #d62828;
+  text-align: right;
+}
+
+.limit-message.active {
+  display: block;
+}
+
+/* Manage access */
+a.access-recipe-link {
+  color: #0077b6;
+}
+
+a.access-recipe-link:hover {
+  filter: brightness(1.2);
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 26px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #444;
+  transition: 0.3s;
+  border-radius: 26px;
+}
+
+.slider::before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 3px;
+  bottom: 3px;
+  background-color: #e6e9ef;
+  transition: 0.3s;
+  border-radius: 50%;
+}
+
+.switch input:checked+.slider {
+  background-color: #3ea76f;
+}
+
+.switch input:checked+.slider::before {
+  transform: translateX(24px);
+}
+
+.switch input:focus+.slider {
+  box-shadow: 0 0 0 2px #0077b6;
+}
+
+.access-row {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #23262b;
+  padding-bottom: 12px;
+}
+
+.access-row:last-of-type {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+
+/* Success message (e.g., access updated) */
+.success-message {
+    color: #3ea76f;
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+  }
+  
+  /* Notes list on View Recipe page */
+  .notes-list {
+    list-style: none;
+    display: grid;
+    gap: 12px;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .note-item {
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #12151b;
+    border: 1px solid #23262b;
+  }
+  
+  .note-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.35rem;
+  }
+  
+  .note-user {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .note-time {
+    font-size: 0.8rem;
+    color: #a2a9b3;
+  }
+  
+  .note-body {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: #e6e9ef;
+  }
+  
